@@ -1,0 +1,38 @@
+[
+  {
+    "id": "parul-university",
+    "title": "B.Tech, Computer Science Engineering",
+    "organization": "Parul University",
+    "date": "2022 – 2026",
+    "description": "Completed undergraduate studies in Computer Science, building the technical foundation for full-stack development, data analytics, and game development work.",
+    "type": "education",
+    "status": "complete"
+  },
+  {
+    "id": "segue-2026",
+    "title": "Segue 2026 Batch",
+    "organization": "Professional Training Program",
+    "date": "2026",
+    "description": "Completed professional training focused on industry-ready software engineering and data practices.",
+    "type": "training",
+    "status": "complete"
+  },
+  {
+    "id": "freelance-jdm",
+    "title": "Freelance / Co-Founder — Custom ERP & App Development",
+    "organization": "JDM Jagdamba Garage (Client)",
+    "date": "2025 – Present",
+    "description": "Led design and delivery of a two-phase custom ERP and application system for a real automotive garage business as a freelancer and co-founder.",
+    "type": "freelance",
+    "status": "in-progress"
+  },
+  {
+    "id": "capgemini",
+    "title": "Data Analyst",
+    "organization": "Capgemini",
+    "date": "Incoming",
+    "description": "Upcoming full-time role as a Data Analyst.",
+    "type": "role",
+    "status": "upcoming"
+  }
+]

@@ -1,58 +1,36 @@
-# Portfolio Website
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-This is a portfolio website built with Python and Streamlit.
+## Getting Started
 
-## Setup and Run
+First, run the development server:
 
-It is highly recommended to use a virtual environment to manage project dependencies.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-1.  **Create a virtual environment:**
-    Open a terminal in the project folder and run:
-    ```bash
-    python -m venv .venv
-    ```
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-2.  **Activate the virtual environment:**
-    - On Windows (in Command Prompt or PowerShell):
-      ```bash
-      .venv\Scripts\activate
-      ```
-    - On Windows (in Git Bash / MINGW64):
-      ```bash
-      source .venv/Scripts/activate
-      ```
-    - On macOS and Linux (in bash/zsh):
-      ```bash
-      source .venv/bin/activate
-      ```
-    *You will know it's active when you see `(.venv)` at the beginning of your terminal prompt.*
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-3.  **Install dependencies:**
-    With the virtual environment active, install the required packages:
-    ```bash
-    pip install -r requirements.txt
-    ```
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-4.  **Run the application:**
-    To start the web application, run the following command:
-    ```bash
-    python -m streamlit run app.py
-    ```
-    This command is the most reliable way to run the app, as it doesn't depend on your system's PATH configuration.
+## Learn More
 
-    Alternatively, you can use:
-    ```bash
-    streamlit run app.py
-    ```
+To learn more about Next.js, take a look at the following resources:
 
-    The application should open in a new tab in your web browser.
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## Troubleshooting
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-### `streamlit: command not found` or `python: command not found`
+## Deploy on Vercel
 
-This error means the command is not in your system's PATH.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-1.  **Ensure Python is installed and in your PATH:** You can check this by typing `python --version` or `python3 --version`. If you get an error, you may need to reinstall Python, making sure to check the "Add Python to PATH" option during installation.
-2.  **Use the `python -m` trick:** The command `python -m streamlit run app.py` should work even if the `Scripts` directory is not in your PATH. This is the recommended way to run the app.
-3.  **Activate your virtual environment:** If you created a virtual environment, make sure it's activated before you run the install and run commands. Activation temporarily adds the project's specific Python and script directories to your PATH.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-data: var(--accent-data);
+  --color-accent-game: var(--accent-game);
+  --color-accent-web: var(--accent-web);
+  --color-accent-danger: var(--accent-danger);
+  --color-success: var(--success);
+}
+
+:root {
+  /* Light theme */
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #F1F1F3;
+  --text-primary: #0F1115;
+  --text-secondary: #4B5563;
+  --border-subtle: #E5E7EB;
+  --accent-primary: #4F46E5;   /* indigo — primary CTA / links */
+  --accent-data: #0EA5E9;      /* sky — Data & Infrastructure category */
+  --accent-game: #F97316;      /* orange — Game Development category */
+  --accent-web: #10B981;       /* emerald — Web & Enterprise category */
+  --accent-danger: #EF4444;
+  --success: #22C55E;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0B0C0F;
+  --bg-secondary: #131418;
+  --bg-elevated: #1B1D22;
+  --text-primary: #F5F5F7;
+  --text-secondary: #9CA3AF;
+  --border-subtle: #26282E;
+  --accent-primary: #818CF8;
+  --accent-data: #38BDF8;
+  --accent-game: #FB923C;
+  --accent-web: #34D399;
+  --accent-danger: #F87171;
+  --success: #4ADE80;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), Inter, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

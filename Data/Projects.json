@@ -1,0 +1,79 @@
+[
+  {
+    "id": "jdm-erp",
+    "title": "JDM Garage Custom ERP",
+    "shortDescription": "Two-phase custom ERP built for a real automotive garage business.",
+    "longDescription": "Designed and delivered a two-phase custom application and ERP system for JDM Jagdamba Garage, covering core operational workflows with visualizer add-ons scoped as a separate phase.",
+    "techStack": ["Next.js", "Web Dev"],
+    "category": ["Enterprise", "Freelance"],
+    "repoUrl": "https://github.com/yourname/jdm-erp",
+    "liveUrl": null,
+    "previewImage": "/images/projects/jdm-erp.png",
+    "featured": true,
+    "status": "live"
+  },
+  {
+    "id": "the-job-game",
+    "title": "The Job",
+    "shortDescription": "A narrative-driven game with custom physics and AI-driven NPC behavior.",
+    "longDescription": "An interactive game integrating custom physics and AI-driven behavior, built to explore procedural NPC decision-making within a scripted narrative structure.",
+    "techStack": ["Unity", "C#"],
+    "category": ["Game Development"],
+    "repoUrl": "https://github.com/yourname/the-job",
+    "liveUrl": null,
+    "previewImage": "/images/projects/the-job-game.png",
+    "previewVideo": "/images/projects/the-job-gameplay.mp4",
+    "featured": false,
+    "status": "live"
+  },
+  {
+    "id": "log-analyzer",
+    "title": "Real-Time Log Analyzer",
+    "shortDescription": "Backend system detecting network anomalies in real time using ML.",
+    "longDescription": "A backend system that ingests and analyzes network logs in real time, using the ELK stack for pipeline/visualization and a machine learning layer for anomaly detection.",
+    "techStack": ["ELK Stack", "Machine Learning"],
+    "category": ["Data Analytics", "Infrastructure"],
+    "repoUrl": "https://github.com/yourname/log-analyzer",
+    "liveUrl": null,
+    "previewImage": "/images/projects/log-analyzer.png",
+    "featured": true,
+    "status": "live"
+  },
+  {
+    "id": "typeslayer",
+    "title": "TypeSlayer",
+    "shortDescription": "A fast-paced typing game blending arcade mechanics with reflex-based gameplay.",
+    "techStack": ["JavaScript", "Phaser"],
+    "category": ["Game Development"],
+    "repoUrl": "https://github.com/yourname/typeslayer",
+    "liveUrl": "https://typeslayer.example.com",
+    "previewImage": "/images/projects/typeslayer.png",
+    "featured": false,
+    "status": "live"
+  },
+  {
+    "id": "yolo-anpr",
+    "title": "YOLO ANPR System",
+    "shortDescription": "Automatic number-plate recognition using YOLO object detection and OCR.",
+    "longDescription": "A computer vision pipeline combining YOLO-based object detection with OCR to automatically detect and read vehicle license plates from video/image input.",
+    "techStack": ["YOLO", "OCR", "Python"],
+    "category": ["Machine Learning", "Data Analytics"],
+    "repoUrl": "https://github.com/yourname/yolo-anpr",
+    "liveUrl": null,
+    "previewImage": "/images/projects/yolo-anpr.png",
+    "featured": true,
+    "status": "live"
+  },
+  {
+    "id": "beacon-sos",
+    "title": "Beacon SOS App",
+    "shortDescription": "A lightweight safety app for sending SOS alerts with live location.",
+    "techStack": ["Next.js", "Web Dev"],
+    "category": ["Enterprise", "Web Dev"],
+    "repoUrl": "https://github.com/yourname/beacon-sos",
+    "liveUrl": "https://beacon-sos.example.com",
+    "previewImage": "/images/projects/beacon-sos.png",
+    "featured": false,
+    "status": "live"
+  }
+]

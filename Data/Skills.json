@@ -1,0 +1,20 @@
+[
+  {
+    "category": "Web & Enterprise",
+    "accent": "web",
+    "icon": "Code2",
+    "skills": ["Next.js", "FastAPI", "SAP ABAP/RAP"]
+  },
+  {
+    "category": "Game Development",
+    "accent": "game",
+    "icon": "Gamepad2",
+    "skills": ["Unity", "C#", "JavaScript (Phaser)"]
+  },
+  {
+    "category": "Data & Infrastructure",
+    "accent": "data",
+    "icon": "Database",
+    "skills": ["ELK Stack", "YOLO Object Detection", "OCR"]
+  }
+]

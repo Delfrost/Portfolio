@@ -13,7 +13,8 @@ export function screenHref(screen: MenuScreen): string {
   return screen === "title" ? "/" : `/${screen}`;
 }
 export function screenFromPath(path: string): MenuScreen {
-  return MENU_ITEMS.find(item => screenHref(item.id) === path)?.id ?? "title";
+  const normalized = path.replace(/\/+$/, "") || "/";
+  return MENU_ITEMS.find(item => screenHref(item.id) === normalized)?.id ?? "title";
 }
 // Focal points in the original artwork preserve the sense of moving around one room.
 export const SCENES = {

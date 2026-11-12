@@ -1,112 +1,101 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { TimelineEntry } from "@/lib/types";
-import { Badge } from "@/components/ui/Badge";
-import { useIsMounted } from "@/lib/useIsMounted";
-import { GraduationCap, Briefcase, Award, ChevronDown, ChevronUp } from "lucide-react";
+import { Briefcase, Building2, GraduationCap, Sparkles, Crosshair } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { soundFx } from "@/lib/sound";
 
 export interface TimelineNodeProps {
   entry: TimelineEntry;
   index: number;
 }
 
-export function TimelineNode({ entry, index }: TimelineNodeProps) {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const shouldReduceMotion = useReducedMotion();
-  const isMounted = useIsMounted();
-
-  const getIcon = () => {
-    switch (entry.type) {
-      case "education":
-        return <GraduationCap className="w-4 h-4 text-[var(--accent-primary)]" />;
-      case "freelance":
-        return <Briefcase className="w-4 h-4 text-[var(--accent-web)]" />;
-      case "role":
-        return <Briefcase className="w-4 h-4 text-[var(--accent-game)]" />;
-      case "training":
-      default:
-        return <Award className="w-4 h-4 text-[var(--accent-data)]" />;
-    }
-  };
-
-  const getBadgeVariant = (): "neutral" | "web" | "primary" | "data" | "game" => {
-    switch (entry.status) {
-      case "complete":
-        return "neutral";
-      case "in-progress":
-        return "web";
-      case "upcoming":
-        return "primary";
-      default:
-        return "neutral";
-    }
-  };
-
-  const content = (
-    <div className="relative pl-8 md:pl-0 group">
-      <div className="flex flex-col md:flex-row items-start gap-4 md:gap-8">
-        {/* Node indicator */}
-        <div className="absolute left-0 top-1.5 md:relative md:left-auto md:top-auto flex items-center justify-center shrink-0">
-          <div className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--border-subtle)] group-hover:border-[var(--accent-primary)] flex items-center justify-center transition-colors">
-            {getIcon()}
-          </div>
-        </div>
-
-        {/* Card content */}
-        <div className="flex-1 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] p-6 space-y-3 shadow-sm hover:border-[var(--text-secondary)] transition-colors">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span className="text-xs font-mono text-[var(--accent-primary)] font-medium">
-                {entry.date}
-              </span>
-              <h3 className="text-lg font-display font-semibold text-[var(--text-primary)]">
-                {entry.title}
-              </h3>
-              <p className="text-sm font-mono text-[var(--text-secondary)]">
-                {entry.organization}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Badge variant={getBadgeVariant()} className="text-[10px] uppercase">
-                {entry.status}
-              </Badge>
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                type="button"
-                className="p-1 rounded text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-none"
-                aria-label={isExpanded ? "Collapse details" : "Expand details"}
-              >
-                {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {isExpanded && (
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed pt-2 border-t border-[var(--border-subtle)]">
-              {entry.description}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-
-  // Render without animation until mounted to avoid SSR hydration mismatch
-  if (!isMounted || shouldReduceMotion) {
-    return content;
+const getTypeIcon = (type: string) => {
+  switch (type) {
+    case "role":
+      return Briefcase;
+    case "freelance":
+      return Building2;
+    case "training":
+      return Sparkles;
+    case "education":
+    default:
+      return GraduationCap;
   }
+};
+
+const getStatusBadge = (status: string) => {
+  switch (status) {
+    case "complete":
+      return {
+        label: "MISSION COMPLETE",
+        className: "bg-emerald-950/30 text-emerald-400 border-emerald-500/30",
+        dot: "bg-emerald-500",
+      };
+    case "in-progress":
+      return {
+        label: "ACTIVE OPERATION",
+        className: "bg-amber-950/30 text-amber-400 border-amber-500/30",
+        dot: "bg-amber-500",
+      };
+    case "upcoming":
+    default:
+      return {
+        label: "TARGET LOCKED // INCOMING",
+        className: "bg-red-950/30 text-red-400 border-red-500/30",
+        dot: "bg-red-500",
+      };
+  }
+};
+
+export function TimelineNode({ entry, index }: TimelineNodeProps) {
+  const Icon = getTypeIcon(entry.type);
+  const status = getStatusBadge(entry.status);
+  const logCode = `LOG-0${index}`;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
+    <div
+      onMouseEnter={() => soundFx.playHover()}
+      className="relative pl-7 sm:pl-10 group"
     >
-      {content}
-    </motion.div>
+      {/* Tactical Timeline Node Marker */}
+      <div className="absolute -left-3.5 top-2 w-7 h-7 rounded-sm bg-[#0e1118] border border-white/20 flex items-center justify-center text-muted-foreground group-hover:border-red-500 group-hover:text-red-400 transition-colors shadow-md z-10">
+        <Icon className="w-3.5 h-3.5" />
+      </div>
+
+      <div className="hud-box p-5 sm:p-6 rounded-sm border border-white/10 bg-[#0e1118] hover:border-red-500/40 transition-all duration-200 shadow-lg">
+        {/* Top Log Meta */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-white/10 font-mono text-[11px]">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+            <span className="text-foreground font-bold">{logCode}</span>
+            <span className="text-white/20">|</span>
+            <span className="text-muted-foreground">{entry.date}</span>
+          </div>
+          <span
+            className={cn(
+              "text-[10px] font-bold px-2 py-0.5 rounded-xs border flex items-center gap-1.5",
+              status.className
+            )}
+          >
+            <span className={cn("w-1.5 h-1.5 rounded-full animate-pulse", status.dot)} />
+            <span>{status.label}</span>
+          </span>
+        </div>
+
+        {/* Title & Organization */}
+        <h3 className="font-game font-bold text-base sm:text-lg text-foreground tracking-wide mb-1">
+          {entry.title}
+        </h3>
+        <p className="font-mono text-xs font-semibold text-red-400 mb-3 tracking-wide">
+          // {entry.organization}
+        </p>
+
+        {/* Description */}
+        <p className="font-sans text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          {entry.description}
+        </p>
+      </div>
+    </div>
   );
 }

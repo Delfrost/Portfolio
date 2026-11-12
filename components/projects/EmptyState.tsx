@@ -1,33 +1,31 @@
 "use client";
 
-import React from "react";
-import { Button } from "@/components/ui/Button";
-import { FolderSearch, RotateCcw } from "lucide-react";
+import { Crosshair } from "lucide-react";
+import { soundFx } from "@/lib/sound";
 
-export interface EmptyStateProps {
+interface EmptyStateProps {
   onReset: () => void;
 }
 
 export function EmptyState({ onReset }: EmptyStateProps) {
   return (
-    <div className="w-full py-16 px-4 rounded-2xl bg-[var(--bg-secondary)] border border-dashed border-[var(--border-subtle)] flex flex-col items-center justify-center text-center space-y-4">
-      <div className="w-12 h-12 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)]">
-        <FolderSearch className="w-6 h-6" />
+    <div className="flex flex-col items-center justify-center py-16 text-center border border-dashed border-white/15 rounded-sm p-8 bg-[#0e1118]/60 hud-box">
+      <div className="w-10 h-10 rounded-sm bg-red-950/30 border border-red-500/30 flex items-center justify-center text-red-400 mb-3">
+        <Crosshair className="w-5 h-5 animate-spin" style={{ animationDuration: "12s" }} />
       </div>
-
-      <div className="max-w-md space-y-1">
-        <h3 className="text-lg font-display font-semibold text-[var(--text-primary)]">
-          No projects found
-        </h3>
-        <p className="text-sm text-[var(--text-secondary)]">
-          No projects matched all your active filter criteria. Try selecting fewer tags or clearing your filters.
-        </p>
-      </div>
-
-      <Button variant="secondary" size="sm" onClick={onReset} className="mt-2">
-        <RotateCcw className="w-3.5 h-3.5" />
-        <span>Reset Filters</span>
-      </Button>
+      <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-4">
+        NO MISSION DOSSIERS FOUND FOR SELECTED CRITERIA.
+      </p>
+      <button
+        onClick={() => {
+          soundFx.playCancel();
+          onReset();
+        }}
+        onMouseEnter={() => soundFx.playHover()}
+        className="text-xs font-game font-bold tracking-wider uppercase px-4 py-2 rounded-xs bg-red-600 hover:bg-red-500 text-white transition-colors cursor-pointer shadow-[0_0_12px_rgba(239,68,68,0.3)]"
+      >
+        [RESET FILTER PARAMS]
+      </button>
     </div>
   );
 }

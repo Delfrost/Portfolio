@@ -1,38 +1,12 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Terminal, Home } from "lucide-react";
+import { ArrowLeft, Gamepad2 } from "lucide-react";
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-[var(--bg-primary)] text-[var(--text-primary)] font-mono">
-      <div className="max-w-md w-full p-8 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-6 text-center shadow-xl">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] flex items-center justify-center">
-          <Terminal className="w-8 h-8" />
-        </div>
-
-        <div className="space-y-2">
-          <span className="text-xs text-[var(--accent-danger)] uppercase tracking-widest font-bold">
-            ERROR 404 — ROUTE_NOT_FOUND
-          </span>
-          <h1 className="text-3xl font-display font-bold">Lost in hyperspace?</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            The page or resource you requested does not exist or has been refactored.
-          </p>
-        </div>
-
-        <div className="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs text-left text-[var(--text-secondary)] font-mono">
-          <code>$ curl -I https://anant.dev/requested-page</code>
-          <br />
-          <span className="text-[var(--accent-danger)]">HTTP/1.1 404 Not Found</span>
-        </div>
-
-        <Link href="/" className="inline-block">
-          <Button variant="primary" size="md">
-            <Home className="w-4 h-4" />
-            <span>Back to Safety</span>
-          </Button>
-        </Link>
-      </div>
-    </div>
-  );
+  return <main className="game-shell game-not-found">
+    <Gamepad2 size={42} strokeWidth={1} aria-hidden="true" />
+    <p className="eyebrow">404 / OUTSIDE THE MAP</p>
+    <h1>A wrong turn.<br />A new checkpoint.</h1>
+    <p>This page isn’t part of the world yet. Head back to the menu and choose your next adventure.</p>
+    <Link href="/" className="game-action"><ArrowLeft size={16} aria-hidden="true" /> Return to main menu</Link>
+  </main>;
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
 import { cn } from "@/lib/utils";
-import { X, Filter } from "lucide-react";
+import { soundFx } from "@/lib/sound";
 
 export interface FilterBarProps {
   activeFilters: string[];
@@ -19,69 +18,62 @@ export function FilterBar({
   availableTags,
   resultCount,
 }: FilterBarProps) {
-  const hasActiveFilters =
-    activeFilters.length > 0 && !activeFilters.some((f) => f.toLowerCase() === "all");
-
-  const tags = ["All", ...availableTags];
+  const allTabs = ["All", ...availableTags];
+  const isAllActive = activeFilters.length === 0;
 
   return (
-    <div className="w-full space-y-4 mb-8">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-sm font-mono text-[var(--text-secondary)]">
-          <Filter className="w-4 h-4 text-[var(--accent-primary)]" />
-          <span>Filter by Domain</span>
-          <span className="px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs">
-            {resultCount} {resultCount === 1 ? "project" : "projects"}
-          </span>
-        </div>
-
-        {hasActiveFilters && (
-          <button
-            onClick={onClearFilters}
-            type="button"
-            className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-danger)] transition-colors focus-visible:outline-none"
-          >
-            <X className="w-3.5 h-3.5" />
-            <span>Clear filters ({activeFilters.length})</span>
-          </button>
-        )}
-      </div>
-
-      {/* Scrollable Pills Row */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none sm:flex-wrap">
-        {tags.map((tag) => {
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10 font-game">
+      {/* Tactical Mission Filter Tabs */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
+        {allTabs.map((tag) => {
           const isAll = tag === "All";
           const isActive = isAll
-            ? !hasActiveFilters
+            ? isAllActive
             : activeFilters.some((f) => f.toLowerCase() === tag.toLowerCase());
-
-          // Category accent color mapping
-          let activeStyles = "bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]";
-          if (tag.includes("Game")) {
-            activeStyles = "bg-[var(--accent-game)] text-white border-[var(--accent-game)]";
-          } else if (tag.includes("Data") || tag.includes("Infrastructure") || tag.includes("Machine")) {
-            activeStyles = "bg-[var(--accent-data)] text-white border-[var(--accent-data)]";
-          } else if (tag.includes("Enterprise") || tag.includes("Freelance") || tag.includes("Web")) {
-            activeStyles = "bg-[var(--accent-web)] text-white border-[var(--accent-web)]";
-          }
 
           return (
             <button
               key={tag}
-              onClick={() => onToggleFilter(tag)}
-              type="button"
-              aria-pressed={isActive}
+              onMouseEnter={() => soundFx.playHover()}
+              onClick={() => {
+                soundFx.playConfirm();
+                if (isAll) {
+                  onClearFilters();
+                } else {
+                  onToggleFilter(tag);
+                }
+              }}
               className={cn(
-                "px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all whitespace-nowrap border focus-visible:outline-none",
+                "px-3 py-1.5 rounded-xs text-xs font-bold tracking-wider uppercase transition-all duration-150 shrink-0 select-none cursor-pointer flex items-center gap-1.5 border",
                 isActive
-                  ? activeStyles
-                  : "bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "bg-red-600 text-white border-red-500 shadow-[0_0_12px_rgba(239,68,68,0.3)]"
+                  : "bg-[#0e1118] border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 hover:bg-white/5"
               )}
             >
-              {tag}
+              {isActive && <span className="text-[10px] text-white">▶</span>}
+              <span>{isAll ? "ALL MISSIONS" : tag}</span>
             </button>
           );
         })}
+      </div>
+
+      {/* Result Count Readout */}
+      <div className="flex items-center gap-2 self-end sm:self-center shrink-0 font-mono text-xs text-muted-foreground">
+        <span className="text-[11px]">
+          [DOSSIERS: <strong className="text-foreground">{resultCount}</strong>]
+        </span>
+        {!isAllActive && (
+          <button
+            onMouseEnter={() => soundFx.playHover()}
+            onClick={() => {
+              soundFx.playCancel();
+              onClearFilters();
+            }}
+            className="text-xs text-red-400 hover:text-red-300 underline ml-2 cursor-pointer uppercase"
+          >
+            RESET
+          </button>
+        )}
       </div>
     </div>
   );

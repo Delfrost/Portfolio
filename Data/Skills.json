@@ -1,20 +1,20 @@
 [
   {
-    "category": "Web & Enterprise",
+    "category": "Frontend & Full-Stack",
     "accent": "web",
     "icon": "Code2",
-    "skills": ["Next.js", "FastAPI", "SAP ABAP/RAP"]
+    "skills": ["TypeScript", "Next.js", "React", "FastAPI", "Tailwind CSS", "Node.js", "REST APIs"]
   },
   {
-    "category": "Game Development",
-    "accent": "game",
-    "icon": "Gamepad2",
-    "skills": ["Unity", "C#", "JavaScript (Phaser)"]
-  },
-  {
-    "category": "Data & Infrastructure",
+    "category": "Data & Machine Learning",
     "accent": "data",
     "icon": "Database",
-    "skills": ["ELK Stack", "YOLO Object Detection", "OCR"]
+    "skills": ["Python", "ELK Stack", "YOLO Computer Vision", "OpenCV", "Pandas", "Data Pipelines"]
+  },
+  {
+    "category": "Systems & Game Dev",
+    "accent": "game",
+    "icon": "Gamepad2",
+    "skills": ["C#", "Unity Engine", "Phaser.js", "Git & GitHub", "Linux", "Docker"]
   }
 ]

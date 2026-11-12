@@ -1,49 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Toast } from "@/components/ui/Toast";
+import { useEffect, useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { soundFx } from "@/lib/sound";
 
-export interface CopyEmailButtonProps {
-  email: string;
-}
+export function CopyEmailButton({ email }: { email: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-export function CopyEmailButton({ email }: CopyEmailButtonProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
+  async function handleCopy() {
+    if (timer.current) clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
+      soundFx.playConfirm();
+      setStatus("copied");
     } catch {
-      // Fallback
+      setStatus("error");
     }
-  };
+    timer.current = setTimeout(() => setStatus("idle"), 2500);
+  }
 
-  return (
-    <>
-      <Button
-        variant="secondary"
-        size="md"
-        onClick={handleCopy}
-        className="font-mono text-xs sm:text-sm"
-      >
-        {copied ? (
-          <>
-            <Check className="w-4 h-4 text-[var(--success)]" />
-            <span>Copied to Clipboard!</span>
-          </>
-        ) : (
-          <>
-            <Copy className="w-4 h-4" />
-            <span>Copy Email</span>
-          </>
-        )}
-      </Button>
-
-      <Toast message={`Email "${email}" copied to clipboard!`} isVisible={copied} />
-    </>
-  );
+  return <button type="button" onClick={handleCopy} className="inline-flex items-center gap-2 px-3 py-2 border border-current text-xs font-mono cursor-pointer" aria-live="polite">
+    {status === "copied" ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+    {status === "copied" ? "Copied!" : status === "error" ? "Copy failed — select address" : "Copy address"}
+  </button>;
 }
